@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>返回技能圖錄 · SKILL ATLAS</title>
+<meta http-equiv="refresh" content="1;url=/skill-atlas/">
+<style>
+  :root{--bg:#060A12;--surface:#111A2C;--text:#EFE8DC;--muted:#8B9AB6;--lapis:#3562DE;--vermilion:#FF4A26;--gold:#F0B429;--jade:#12C08A;--magenta:#FF3D9A;--cyan:#1FCBE0;--line:rgba(239,232,220,.14)}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:
+    radial-gradient(900px 600px at 15% -10%,rgba(53,98,222,.34),transparent 62%),
+    radial-gradient(800px 520px at 90% 10%,rgba(255,74,38,.16),transparent 60%),
+    radial-gradient(900px 700px at 60% 110%,rgba(18,192,138,.13),transparent 62%),
+    linear-gradient(178deg,#0A1020,var(--bg) 46%,#0A1020);
+    color:var(--text);font-family:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif;
+    display:grid;place-items:center;padding:24px;text-align:center}
+  .card{max-width:560px;border:1px solid var(--line);border-radius:16px;background:rgba(17,26,44,.82);
+    padding:40px 34px;box-shadow:0 24px 64px -24px rgba(0,0,0,.9);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(var(--vermilion),var(--gold),var(--jade),var(--lapis))}
+  .mark{display:grid;grid-template-columns:repeat(3,12px);gap:3px;justify-content:center;margin-bottom:20px;transform:rotate(-8deg)}
+  .mark i{width:12px;height:12px;border-radius:3px;display:block}
+  .code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+  h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:34px;margin:12px 0 10px;line-height:1.25}
+  h1 em{font-style:normal;color:var(--gold)}
+  p{color:var(--muted);font-size:14px;line-height:1.9}
+  a.btn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 22px;border-radius:8px;
+    background:linear-gradient(120deg,var(--lapis),rgba(255,74,38,.55));color:#fff;font-size:14px;text-decoration:none;font-weight:500}
+  a.btn:hover{filter:brightness(1.12)}
+  .path{margin-top:16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:#5E6C88;word-break:break-all}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark" aria-hidden="true">
+    <i style="background:var(--lapis)"></i><i style="background:var(--vermilion)"></i><i style="background:var(--gold)"></i>
+    <i style="background:var(--jade)"></i><i style="background:var(--magenta)"></i><i style="background:var(--cyan)"></i>
+  </div>
+  <p class="code">404 · PATH NOT IN CATALOGUE</p>
+  <h1>這個路徑不在圖錄裡，<br>帶你回<em>查詢台</em>。</h1>
+  <p>手冊位於 <strong style="color:var(--text)">/skill-atlas/</strong>。一秒後自動返回；若沒有跳轉，請點下方按鈕。</p>
+  <a class="btn" id="back" href="/skill-atlas/">返回技能圖錄 →</a>
+  <p class="path" id="path"></p>
+</main>
+<script>
+(function(){
+  var base='/skill-atlas/';
+  var hash=location.hash||'';
+  var target=base+hash;
+  document.getElementById('back').href=target;
+  document.getElementById('path').textContent=location.pathname+hash;
+  setTimeout(function(){ location.replace(target); },900);
+})();
+</script>
+</body>
+</html>
