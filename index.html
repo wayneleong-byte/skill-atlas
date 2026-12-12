@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="hall">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>技能圖錄 SKILL ATLAS — 圖片・影片・簡報・網頁・文件 製作手冊</title>
+<meta name="description" content="把 297 個 Skill、Plugin 與 MCP 工具編號建檔的製作手冊：每一項都有用途、技術要點、可組合關係與即時效果範例。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060A12'/%3E%3Crect x='5' y='6' width='6' height='6' rx='1.5' fill='%233562DE'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5' fill='%23FF4A26'/%3E%3Crect x='21' y='6' width='6' height='6' rx='1.5' fill='%23F0B429'/%3E%3Crect x='5' y='14' width='6' height='6' rx='1.5' fill='%2312C08A'/%3E%3Crect x='13' y='14' width='6' height='6' rx='1.5' fill='%23FF3D9A'/%3E%3Crect x='21' y='14' width='6' height='6' rx='1.5' fill='%231FCBE0'/%3E%3Crect x='5' y='23' width='22' height='3' rx='1.5' fill='%23F2EBDD' opacity='.5'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#/home" aria-label="技能圖錄首頁">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="brand-txt"><strong>技能圖錄</strong><span>Skill Atlas</span></span>
+  </a>
+  <nav class="tabs" id="tabs" aria-label="手冊分頁"></nav>
+  <div class="nav-act">
+    <button class="icon-btn search-btn" id="openCmd" aria-label="搜尋全部編號">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <span>搜尋</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="切換展場暗／圖錄亮" title="切換展場暗／圖錄亮">
+      <svg viewBox="0 0 24 24" aria-hidden="true" id="themeIcon"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn tray-btn" id="trayBtn" aria-label="開啟已選編號清單">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4"/></svg>
+      <b id="trayCount" hidden>0</b>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══ 總覽 ══ -->
+  <section class="page on" id="page-home">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <span class="seal" aria-hidden="true">圖錄<br>甲編</span>
+          <p class="eyebrow" style="margin-top:20px">Atlas of production skills · 2026.12</p>
+          <h1 class="hero-title">要做甚麼，<br>先查<em>編號</em>。</h1>
+          <p class="hero-sub">把目前可用的 Skill、Plugin 與 MCP 工具編成一部可查閱的製作手冊。每一項都有編號、用途、技術要點、可組合關係，以及可以直接動手玩的即時效果範例。查到編號，複製起來，直接拿去問 AI。</p>
+          <div class="hero-meta" id="heroChips"></div>
+        </div>
+        <div class="desk">
+          <div class="desk-h"><h2>查詢台</h2><span>REFERENCE DESK</span></div>
+          <div class="desk-b">
+            <div class="desk-input">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+              <input id="deskInput" type="search" placeholder="我要製作…例如「老照片修復短片」" aria-label="輸入想製作的內容" autocomplete="off">
+            </div>
+            <div class="quick" id="deskQuick"></div>
+            <div class="desk-res" id="deskRes" aria-live="polite"></div>
+            <div class="desk-foot"><span id="deskStat">—</span><span>Enter 開啟第一項</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap sec">
+      <p class="eyebrow rv">六大領域 · Six families</p>
+      <h2 class="sec-h rv">依產出類型分区</h2>
+      <p class="sec-p rv" style="margin-bottom:26px">每個領域有自己的顏料色與編號前綴。跨領域的工具會標在「可組合」欄，同一個技能可以同時出現在多條產線上。</p>
+      <div class="wall rv" id="wall"></div>
+    </div>
+
+    <div class="wrap sec">
+      <p class="eyebrow rv">編號規則 · How to cite</p>
+      <h2 class="sec-h rv">三個步驟，把需求變成可執行的請求</h2>
+      <p class="sec-p rv" style="margin-bottom:26px">編號是稳定的引用鍵。對 AI 說「用 IMG-17 修復這張照片，再用 VID-01 做首幀動畫」，比描述一串技能名稱精確得多。</p>
+      <div class="steps rv">
+        <div class="step"><span class="no">STEP 01</span><h4>查</h4><p>在查詢台輸入想做的東西，或直接逛領域頁。每張藏品標籤左上角就是編號，例如 <code>IMG-17</code>。</p></div>
+        <div class="step"><span class="no">STEP 02</span><h4>看</h4><p>點開標籤看技術要點、產出格式與一則可複製的自製案例；有「即時範例」標記的，頁面上就有可以動手操作的展示櫃。</p></div>
+        <div class="step"><span class="no">STEP 03</span><h4>組</h4><p>用「＋」把編號收進清單，一次複製整組。或直接讀組合技頁的十條現成產線。</p></div>
+      </div>
+    </div>
+
+    <div class="wrap sec">
+      <p class="eyebrow rv">跨界產線 · Cross-domain recipes</p>
+      <h2 class="sec-h rv">有些技能天生多用</h2>
+      <p class="sec-p rv" style="margin-bottom:26px">程序動畫寫一次，可以渲染成影片，也可以原封不動掛上網頁變成互動區塊。這類跨界關係整理成十條組合技，每條都附流程、產出與常見陷阱。</p>
+      <div class="wall rv" id="homeCombos"></div>
+      <div style="margin-top:22px" class="rv"><a class="btn pri" href="#/combos">看全部十條組合技
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+
+    <div class="wrap sec">
+      <p class="eyebrow rv">效果實驗室 · Effect lab</p>
+      <h2 class="sec-h rv">不知道要甚麼效果？先玩一輪</h2>
+      <p class="sec-p rv" style="margin-bottom:24px">十二個常駐控制項即時驅動一個生成式光柵場景。調出喜歡的樣子，匯出 SVG 或 PNG，再拿去找對應的編號。</p>
+      <div class="rv" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn gold" href="#/lab">進入實驗室
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6l-5 9a2 2 0 001.8 3h12.4A2 2 0 0020 18l-5-9V3"/><path d="M8 3h8"/></svg></a>
+        <a class="btn" href="#/cases">案例圖錄（24 組生成圖與即時示範）<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 15l5-5 4 4 3-3 4 4"/></svg></a>
+        <a class="btn" href="#/index">編號總表（可篩選、排序、匯出）
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 領域頁（JS 生成） ══ -->
+  <section class="page" id="page-IMG"></section>
+  <section class="page" id="page-VID"></section>
+  <section class="page" id="page-PPT"></section>
+  <section class="page" id="page-WEB"></section>
+  <section class="page" id="page-DOC"></section>
+  <section class="page" id="page-SUP"></section>
+
+  <!-- ══ 案例圖錄 ══ -->
+  <section class="page" id="page-cases"></section>
+
+  <!-- ══ 組合技 ══ -->
+  <section class="page" id="page-combos">
+    <div class="wrap dom-head" style="color:var(--cyan)">
+      <span class="code" aria-hidden="true">CMB</span>
+      <p class="eyebrow">Cross-domain recipes</p>
+      <h1>組合技</h1>
+      <p class="lead">十條把多個編號串起來的產線。每條都寫明適用場景、逐步驟引用編號、最終產出，以及最容易踩的坑。流程圖上的編號可以直接點開。</p>
+      <div class="dom-stats"><span><b>10</b>條產線</span><span><b id="cmbRefs">0</b>個編號引用</span><span><b>6</b>個領域跨界</span></div>
+    </div>
+    <div class="wrap" style="padding-bottom:70px"><div id="cmbList"></div></div>
+  </section>
+
+  <!-- ══ 實驗室 ══ -->
+  <section class="page" id="page-lab">
+    <div class="wrap" style="padding-top:26px;padding-bottom:70px">
+      <div class="lab">
+        <div>
+          <div class="dom-head" style="color:var(--gold);padding-top:0;padding-bottom:18px">
+            <span class="code" aria-hidden="true">LAB</span>
+            <p class="eyebrow">Effect laboratory</p>
+            <h1 style="font-size:clamp(26px,3.4vw,40px)">效果實驗室</h1>
+            <p class="lead" style="font-size:13.5px">一個可被 steering 的生成式場景：展場光柵與粒子流。右側控制區的每一項都即時生效，調完可直接匯出目前狀態的 SVG 或 PNG。這是「程序動畫→網頁／影片」這條組合技的網頁端示範。</p>
+            <div class="dom-stats"><span><b>12</b>組控制項</span><span><b>2</b>種匯出格式</span><span><b>6</b>組顏料預設</span></div>
+          </div>
+          <div class="lab-stage"><canvas id="labCanvas" width="1200" height="760"></canvas><div class="lab-hud" id="labHud">—</div></div>
+          <p class="cap">拖曳畫面可改變視角偏移；滾輪縮放。所有參數即時作用於同一個 requestAnimationFrame 迴圈，像素比上限 2，匯出時以 2× 解析度重繪。</p>
+          <div class="vitrine" style="margin-top:16px">
+            <div class="vitrine-h"><span class="no">REF</span><h3>這個效果對應哪些編號</h3>
+              <span class="ids"><button class="idchip" data-goto="WEB-13">WEB-13</button><button class="idchip" data-goto="VID-02">VID-02</button><button class="idchip" data-goto="VID-05">VID-05</button><button class="idchip" data-goto="WEB-40">WEB-40</button><button class="idchip" data-goto="IMG-27">IMG-27</button></span></div>
+            <div class="vitrine-note">同一組參數若交給 HyperFrames（VID-02）或 Remotion（VID-05），可以把時間軸渲染成 MP4；留在瀏覽器就是互動網頁。差別只在輸出端。</div>
+          </div>
+        </div>
+        <aside class="lab-panel" id="labPanel" aria-label="效果控制區"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 編號總表 ══ -->
+  <section class="page" id="page-index">
+    <div class="wrap dom-head" style="color:var(--magenta)">
+      <span class="code" aria-hidden="true">IDX</span>
+      <p class="eyebrow">Master index</p>
+      <h1>編號總表</h1>
+      <p class="lead">全部編號一覽。可搜尋、篩選、排序、多選，把選取的編號複製成一段可直接貼給 AI 的請求，或匯出 Markdown／CSV。篩選條件可存成視圖。</p>
+      <div class="dom-stats"><span><b id="idxTotal">0</b>個編號</span><span><b id="idxShown">0</b>個符合</span><span><b id="idxSel">0</b>個已選</span></div>
+    </div>
+    <div class="wrap" style="padding-bottom:70px">
+      <div class="toolbar">
+        <input class="inp grow" id="idxQ" type="search" placeholder="搜尋編號、名稱、用途、技術要點…" aria-label="搜尋總表">
+        <select class="inp" id="idxDom" aria-label="篩選領域"></select>
+        <select class="inp" id="idxType" aria-label="篩選類型"></select>
+        <select class="inp" id="idxSort" aria-label="排序方式">
+          <option value="id">依編號</option><option value="name">依名稱</option><option value="dom">依領域</option><option value="grp">依子分類</option>
+        </select>
+        <label class="switch" style="padding:0 4px"><span>只看收藏</span><input type="checkbox" id="idxFav"></label>
+        <button class="btn sm" id="idxSaveView">存成視圖</button>
+        <button class="btn sm" id="idxReset">清除條件</button>
+      </div>
+      <div class="views" id="idxViews"></div>
+      <div class="bulkbar" id="idxBulk" hidden>
+        <b id="idxBulkN">已選 0 項</b>
+        <button class="btn sm gold" id="idxCopy">複製編號請求</button>
+        <button class="btn sm" id="idxMd">匯出 Markdown</button>
+        <button class="btn sm" id="idxCsv">匯出 CSV</button>
+        <button class="btn sm" id="idxTray">加入清單</button>
+        <button class="btn sm" id="idxClear">取消選取</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th style="width:34px"><input type="checkbox" class="chk" id="idxAll" aria-label="全選目前結果"></th>
+            <th class="sortable" data-sort="id" style="width:92px">編號 <span class="ar">▾</span></th>
+            <th class="sortable" data-sort="name">名稱 <span class="ar">▾</span></th>
+            <th style="width:76px">類型</th>
+            <th class="sortable" data-sort="dom" style="width:88px">領域 <span class="ar">▾</span></th>
+            <th class="sortable" data-sort="grp" style="width:104px">子分類 <span class="ar">▾</span></th>
+            <th>一句話用途</th>
+            <th style="width:52px">範例</th>
+          </tr></thead>
+          <tbody id="idxBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="idxEmpty" hidden><h4>沒有符合的編號</h4><p>試試放宽條件：清除子分類篩選，或改用更短的關鍵詞。</p><button class="btn" id="idxEmptyReset">清除全部條件</button></div>
+    </div>
+  </section>
+
+  <footer class="foot"><div class="wrap foot-g">
+    <div>
+      <p><strong style="color:var(--text-2);font-family:var(--ff-display)">技能圖錄 SKILL ATLAS</strong><br>
+      依目前工作階段可用的 Skill、Plugin、MCP 與內建工具整理。編號為本手冊的引用鍵，非官方識別碼。標「自製案例」的展示櫃為本手冊自行實作的效果示範，用於理解技術方向，實際產出以各工具為準。</p>
+      <div class="pig" aria-hidden="true"><i style="background:var(--vermilion)"></i><i style="background:var(--cyan)"></i><i style="background:var(--gold)"></i><i style="background:var(--lapis)"></i><i style="background:var(--jade)"></i><i style="background:var(--magenta)"></i></div>
+    </div>
+    <p style="font-family:var(--ff-mono);font-size:10.5px;letter-spacing:.14em">IMG · VID · PPT · WEB · DOC · SUP<br>CMB · LAB · IDX<br><span id="footCount"></span></p>
+  </div></footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="編號詳情" aria-hidden="true">
+  <div class="drawer-h" id="drawerH"></div>
+  <div class="drawer-b" id="drawerB"></div>
+  <div class="drawer-f" id="drawerF"></div>
+</aside>
+
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="全域搜尋">
+  <div class="cmdk-bd" data-close-cmd></div>
+  <div class="cmdk-p">
+    <div class="cmdk-i">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="cmdInput" type="search" placeholder="搜尋編號、技能名稱、用途或組合技…" aria-label="全域搜尋" autocomplete="off">
+    </div>
+    <div class="cmdk-l" id="cmdList"></div>
+    <div class="cmdk-f"><span>↑↓ 移動</span><span>Enter 開啟</span><span>Esc 關閉</span><span id="cmdCount"></span></div>
+  </div>
+</div>
+
+<aside class="tray" id="tray" aria-label="已選編號清單">
+  <div class="tray-h"><h4>已選編號</h4><b id="trayN">0</b>
+    <button class="icon-btn" id="trayClose" aria-label="收合清單" style="width:26px;height:26px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="tray-l" id="trayList"></div>
+  <div class="tray-f">
+    <button class="btn sm gold" id="trayCopy">複製請求</button>
+    <button class="btn sm" id="trayMd">匯出 MD</button>
+    <button class="btn sm" id="trayClear">清空</button>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/data-core.js"></script>
+<script src="assets/js/data-more.js"></script>
+<script src="assets/js/cases.js"></script>
+<script src="assets/js/demos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
